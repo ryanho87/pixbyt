@@ -22,7 +22,7 @@ RUN go build -p 2 -mod=readonly -trimpath \
 
 FROM $MELTANO_IMAGE AS base
 WORKDIR /project
-RUN apt-get update
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
 # Install base Meltano plugins
 COPY ./meltano.yml .
 COPY ./plugins/utilities/ ./plugins/utilities/
