@@ -17,8 +17,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends libwebp-dev
 COPY plugins/pixlet/go.mod plugins/pixlet/go.sum ./
 RUN go mod download && go mod verify
 COPY --from=pixlet-ui /src/pixlet/dist/ ./dist/
-RUN go build -p 2 -mod=readonly -trimpath \
-    -ldflags="-s -extldflags=-static -X tidbyt.dev/pixlet/cmd.Version=v0.34.0" -o /out/pixlet .
+RUN go build -p 2 -tags netgo,osusergo -mod=readonly -trimpath \
+    -ldflags='-s -extldflags "-static -lsharpyuv -lm" -X tidbyt.dev/pixlet/cmd.Version=v0.34.0' -o /out/pixlet .
 
 FROM $MELTANO_IMAGE AS base
 WORKDIR /project
