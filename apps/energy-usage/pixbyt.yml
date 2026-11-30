@@ -10,7 +10,7 @@ plugins:
   extractors:
   - name: tap-pixlet--energy-usage
     inherit_from: tap-pixlet
-    pip_url: git+https://github.com/DouweM/tap-pixlet.git -r apps/energy-usage/requirements.txt
+    pip_url: git+https://github.com/DouweM/tap-pixlet.git@6c086ffda912188706a4750c0c4468cb93c93ec0 -r apps/energy-usage/requirements.txt
     config:
       path: apps/energy-usage
       app_config:
