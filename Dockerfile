@@ -31,6 +31,9 @@ COPY ./plugins/plugins.meltano.yml ./plugins/plugins.meltano.yml
 # Prod: Install loaders and Airflow
 FROM base as prod-preinstall
 RUN meltano --log-level=debug install
+COPY plugins/airflow/security-requirements.txt /tmp/airflow-security.txt
+RUN uv pip install --python .meltano/utilities/airflow/venv/bin/python -r /tmp/airflow-security.txt \
+    && uv pip check --python .meltano/utilities/airflow/venv/bin/python
 
 # Dev: Only install loaders, not Airflow
 FROM base as dev-preinstall

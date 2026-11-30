@@ -1,0 +1,10 @@
+# Install after the upstream Airflow 2.11.2 release constraints.
+aiohttp==3.14.5
+cryptography==50.0.2
+gunicorn==27.0.1
+PyJWT==2.15.1
+python-multipart==0.0.34
+requests==2.34.2
+urllib3==2.8.0
+Werkzeug==3.1.9
+yarl==1.25.1
