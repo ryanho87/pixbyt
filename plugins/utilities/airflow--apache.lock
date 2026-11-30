@@ -6,7 +6,7 @@
   "label": "Airflow",
   "docs": "https://hub.meltano.com/utilities/airflow--apache",
   "repo": "https://github.com/apache/airflow",
-  "pip_url": "git+https://github.com/meltano/airflow-ext.git@main apache-airflow==2.3.3 --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.3.3/constraints-no-providers-${MELTANO__PYTHON_VERSION}.txt",
+  "pip_url": "git+https://github.com/meltano/airflow-ext.git@41f62e6baf7f7468158d5470e8f6bd178c30bf7e apache-airflow==2.11.2 --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.11.2/constraints-no-providers-${MELTANO__PYTHON_VERSION}.txt",
   "executable": "airflow_invoker",
   "logo_url": "https://hub.meltano.com/assets/logos/orchestrators/airflow.png",
   "settings": [
