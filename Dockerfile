@@ -43,6 +43,8 @@ RUN meltano --log-level=debug install
 COPY plugins/airflow/security-requirements.txt /tmp/airflow-security.txt
 RUN uv pip install --python .meltano/utilities/airflow/venv/bin/python -r /tmp/airflow-security.txt \
     && uv pip check --python .meltano/utilities/airflow/venv/bin/python
+COPY plugins/airflow/bash_only_policy.py /tmp/bash_only_policy.py
+RUN .meltano/utilities/airflow/venv/bin/python /tmp/bash_only_policy.py
 
 # Dev: Only install loaders, not Airflow
 FROM base as dev-preinstall
@@ -64,7 +66,7 @@ RUN meltano --log-level=debug install extractors
 COPY . .
 
 COPY --from=pixlet-build /out/pixlet /usr/local/bin/pixlet
-RUN uv cache clean && rm -rf /var/lib/apt/lists/*
+RUN apt-get purge -y openssh-client && uv cache clean && rm -rf /var/lib/apt/lists/*
 
 # Don't allow changes to containerized project files
 ENV MELTANO_PROJECT_READONLY 1
