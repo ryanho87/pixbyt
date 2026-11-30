@@ -34,6 +34,7 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get -y upgrade \
 # Install base Meltano plugins
 COPY ./meltano.yml .
 COPY ./plugins/utilities/ ./plugins/utilities/
+COPY ./plugins/singer/ ./plugins/singer/
 COPY ./plugins/plugins.meltano.yml ./plugins/plugins.meltano.yml
 
 # Prod: Install loaders and Airflow
