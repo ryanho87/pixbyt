@@ -2,7 +2,7 @@ plugins:
   extractors:
   - name: tap-pixlet
     namespace: tap_pixlet
-    pip_url: git+https://github.com/DouweM/tap-pixlet.git@6c086ffda912188706a4750c0c4468cb93c93ec0
+    pip_url: git+https://github.com/DouweM/tap-pixlet.git@6c086ffda912188706a4750c0c4468cb93c93ec0 setuptools==80.10.2
     settings:
     - name: path
     - name: installation_id
@@ -17,7 +17,7 @@ plugins:
   loaders:
   - name: target-tidbyt
     namespace: target_tidbyt
-    pip_url: git+https://github.com/DouweM/target-tidbyt.git@ec29a71996699abb98d8911078cfb6f5596256c9
+    pip_url: git+https://github.com/DouweM/target-tidbyt.git@ec29a71996699abb98d8911078cfb6f5596256c9 setuptools==80.10.2
     settings:
     - name: device_id
       value: $TIDBYT_DEVICE_ID
@@ -33,7 +33,7 @@ plugins:
 
   - name: target-webp
     namespace: target_webp
-    pip_url: git+https://github.com/DouweM/target-webp.git@91464239da182fedf3b2857810e8b42c5942a6bc
+    pip_url: git+https://github.com/DouweM/target-webp.git@91464239da182fedf3b2857810e8b42c5942a6bc setuptools==80.10.2
 
   utilities:
   - name: airflow

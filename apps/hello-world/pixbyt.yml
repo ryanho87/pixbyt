@@ -10,7 +10,7 @@ plugins:
   extractors:
   - name: tap-pixlet--hello-world
     inherit_from: tap-pixlet
-    pip_url: git+https://github.com/DouweM/tap-pixlet.git@6c086ffda912188706a4750c0c4468cb93c93ec0 -r apps/hello-world/requirements.txt
+    pip_url: git+https://github.com/DouweM/tap-pixlet.git@6c086ffda912188706a4750c0c4468cb93c93ec0 setuptools==80.10.2 -r apps/hello-world/requirements.txt
     config:
       path: apps/hello-world
       app_config:
