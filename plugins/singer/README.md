@@ -1,4 +1,4 @@
-These three Apache-2.0 Singer plugins retain the packaging files, licenses and application modules from the upstream revisions below. Each local package uses Singer SDK 0.54.9 and Python 3.11. The prior SDK required versions of cryptography, python-dotenv and urllib3 with published security fixes beyond its declared limits.
+These three Apache-2.0 Singer plugins retain the packaging files, licenses and application modules from the upstream revisions below. The Pixlet tap compiles each script in its own directory and binds its temporary RPC listener to loopback. Each local package uses Singer SDK 0.54.9 and Python 3.11. The prior SDK required versions of cryptography, python-dotenv and urllib3 with published security fixes beyond its declared limits.
 
 | Plugin | Upstream revision |
 | --- | --- |

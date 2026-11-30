@@ -253,7 +253,7 @@ class ImagesStream(PixletStream):
     @contextmanager
     def rpc_server(self, path: Path) -> None:
         cache = {}
-        server = HTTPServer(('', 0), partial(RPCServerRequestHandler, directory=path.parent, cache=cache))
+        server = HTTPServer(('127.0.0.1', 0), partial(RPCServerRequestHandler, directory=path.parent, cache=cache))
         ip, port = server.server_address
 
         daemon = threading.Thread(name='rpc_server', target=server.serve_forever)
@@ -263,28 +263,20 @@ class ImagesStream(PixletStream):
         rpc_url = f"http://{ip}:{port}/"
         self.logger.info("Pixlib RPC Server ready at %s", rpc_url)
 
-        yield rpc_url
-
-        server.shutdown()
+        try:
+            yield rpc_url
+        finally:
+            server.shutdown()
+            server.server_close()
+            daemon.join()
 
     @contextmanager
     def compile_app(self, path: Path, rpc_url: str | None) -> None:
         app_source = path.read_text()
         app_source = compile_app_source(path, app_source, rpc_url)
 
-        with tempfile.NamedTemporaryFile(mode="w+t", prefix=path.stem + ".", suffix=".star", delete=False) as temp_app_file:
-            filename = temp_app_file.name
-
-            with temp_app_file.file as file:
-                file.write(app_source)
-
-            try:
-                yield Path(filename)
-            except:
-                try:
-                    raise
-                finally:
-                    self.logger.info("Compiled Pixlet app: %s", filename)
-            else:
-                os.unlink(filename)
-
+        # Pixlet enumerates sibling .star files even in single-file mode.
+        with tempfile.TemporaryDirectory(prefix=path.stem + ".") as directory:
+            script = Path(directory) / path.name
+            script.write_text(app_source)
+            yield script
