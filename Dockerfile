@@ -1,4 +1,4 @@
-ARG MELTANO_IMAGE=meltano/meltano:v3.9.5-python3.11@sha256:4ef1e6dd5dd1e32786ad3ba1325fc35d94eec89824af59ff9790b7bfa6043e4a
+ARG PYTHON_IMAGE=python:3.11-trixie@sha256:1829edfddfa93b381f575e89221003055b9a0b6cf03dfe786edd798bb6817e83
 ARG APP_ENV=prod
 
 FROM golang:1.27.4-trixie@sha256:430985542100b871e108ccc00e8dcc5eef08ca14ee5825e98ebf563d8ffec4ee AS pixlet-source
@@ -20,9 +20,17 @@ COPY --from=pixlet-ui /src/pixlet/dist/ ./dist/
 RUN go build -p 2 -tags netgo,osusergo -mod=readonly -trimpath \
     -ldflags='-s -extldflags "-static -lsharpyuv -lm" -X tidbyt.dev/pixlet/cmd.Version=v0.34.0' -o /out/pixlet .
 
-FROM $MELTANO_IMAGE AS base
+FROM ${PYTHON_IMAGE} AS base
 WORKDIR /project
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
+ENV PATH="/venv/bin:${PATH}" PIP_NO_CACHE_DIR=1
+# Preserve the official Meltano image's database adapters on the current Python patch.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get -y upgrade \
+    && apt-get install -y --no-install-recommends build-essential freetds-bin freetds-dev git \
+       libkrb5-dev libssl-dev tdsodbc unixodbc unixodbc-dev \
+    && /usr/local/bin/python -m pip install --upgrade pip==26.3 setuptools==84.2.1 wheel==0.48.0 uv==0.13.10 \
+    && uv venv /venv \
+    && uv pip install --python /venv/bin/python "meltano[azure,gcs,mssql,postgres,psycopg2,s3]==3.9.5" uv==0.13.10 \
+    && uv pip check --python /venv/bin/python
 # Install base Meltano plugins
 COPY ./meltano.yml .
 COPY ./plugins/utilities/ ./plugins/utilities/
@@ -55,6 +63,7 @@ RUN meltano --log-level=debug install extractors
 COPY . .
 
 COPY --from=pixlet-build /out/pixlet /usr/local/bin/pixlet
+RUN uv cache clean && rm -rf /var/lib/apt/lists/*
 
 # Don't allow changes to containerized project files
 ENV MELTANO_PROJECT_READONLY 1
