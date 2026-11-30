@@ -64,7 +64,7 @@ RUN meltano --log-level=debug install extractors
 COPY . .
 
 COPY --from=pixlet-build /out/pixlet /usr/local/bin/pixlet
-RUN uv cache clean && rm -rf /var/lib/apt/lists/*
+RUN apt-get purge -y openssh-client && uv cache clean && rm -rf /var/lib/apt/lists/*
 
 # Don't allow changes to containerized project files
 ENV MELTANO_PROJECT_READONLY 1
