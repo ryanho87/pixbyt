@@ -4,30 +4,29 @@ import logging
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from airflow import DAG
-from airflow.operators.bash import BashOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.bash import BashOperator
 
 logger = logging.getLogger(__name__)
 
 DEFAULT_DAG_OPTS = {
     "catchup": False,
     "max_active_runs": 1,
+    "max_active_tasks": 1,
+    "start_date": datetime(1970, 1, 1),
     "default_args": {
         "owner": "airflow",
         "depends_on_past": False,
         "email_on_failure": False,
         "email_on_retry": False,
-        "catchup": False,
         "retries": 1,
         "retry_delay": timedelta(minutes=5),
-        "concurrency": 1,
-        "start_date": datetime(1970, 1, 1, 0, 0, 0),
     }
 }
 DEFAULT_SCHEDULE = "*/15 * * * *"
 
 PROJECT_ROOT = os.getenv("MELTANO_PROJECT_ROOT", os.getcwd())
-MELTANO_EXECUTABLE = ".meltano/run/bin"
+MELTANO_EXECUTABLE = "/venv/bin/meltano"
 APPS_FILENAME = "apps.yml"
 
 apps_path = Path(PROJECT_ROOT).joinpath(APPS_FILENAME)
@@ -76,4 +75,4 @@ for app in apps:
         )
     globals()[dag_id] = dag
 
-    logger.info(f"Created DAG '{dag_id}': schedule='{schedule}', cmd='{cmd}', env={env}")
+    logger.info(f"Created DAG '{dag_id}': schedule='{schedule}', cmd='{cmd}'")

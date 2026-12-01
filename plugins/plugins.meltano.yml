@@ -37,18 +37,7 @@ plugins:
 
   utilities:
   - name: airflow
-    variant: apache
-    pip_url: git+https://github.com/meltano/airflow-ext.git@41f62e6baf7f7468158d5470e8f6bd178c30bf7e apache-airflow==2.11.2 psycopg2-binary
-      --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.11.2/constraints-no-providers-${MELTANO__PYTHON_VERSION}.txt
-    config:
-      core:
-        dags_folder: $MELTANO_PROJECT_ROOT/plugins/airflow/dags
-        plugins_folder: $MELTANO_PROJECT_ROOT/plugins/airflow/plugins
-      logging:
-        base_log_folder: $MELTANO_PROJECT_ROOT/logs
-        dag_processor_manager_log_location: $MELTANO_PROJECT_ROOT/logs/schedule_manager.log
-      scheduler:
-        child_process_log_directory: $MELTANO_PROJECT_ROOT/logs/scheduler
-      extension:
-        airflow_home: $MELTANO_PROJECT_ROOT/plugins/airflow
-        airflow_config: $MELTANO_PROJECT_ROOT/plugins/airflow/airflow.cfg
+    namespace: airflow
+    executable: airflow
+    pip_url: apache-airflow==3.4.0 apache-airflow-providers-standard==1.21.0 psycopg2-binary==2.9.13
+      --constraint https://raw.githubusercontent.com/apache/airflow/constraints-3.4.0/constraints-${MELTANO__PYTHON_VERSION}.txt

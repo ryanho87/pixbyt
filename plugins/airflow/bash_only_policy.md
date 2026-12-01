@@ -1,5 +1,0 @@
-# Pixbyt scheduler policy
-
-The deployed DAG uses BashOperator and CronDataIntervalTimetable. The class allowlist is restricted to those names. Airflow 2.11.2 also has a separate BaseTrigger branch that bypasses that configuration. The build verifies the upstream serializer checksum and makes its encode and decode branches reject BaseTrigger. Deferred operators are unsupported by this Pixbyt build.
-
-Apache removed the corresponding trigger branch upstream and recommends Airflow 3.3.0 or newer for CVE-2026-33264. This Pixbyt-only mitigation leaves the package at 2.11.2 and does not cover other Airflow advisories. A supported upgrade requires the execution API, separate DAG processor, updated configuration and a database migration rehearsed on a backup. [Apache advisory](https://airflow.apache.org/security/cve-2026-33264/) · [Upstream change](https://github.com/apache/airflow/commit/7e9bdb245e09373d91fcb7bda575ad4be63aa28d) · [Airflow upgrade guide](https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html)
