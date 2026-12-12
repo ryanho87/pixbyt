@@ -1,0 +1,18 @@
+jobs:
+- name: laundry
+  tasks:
+  - tap-pixlet--laundry target-tidbyt
+- name: laundry--webp
+  tasks:
+  - tap-pixlet--laundry target-webp
+
+plugins:
+  extractors:
+  - name: tap-pixlet--laundry
+    inherit_from: tap-pixlet
+    pip_url: ./plugins/singer/tap-pixlet -r apps/laundry/requirements.txt
+    config:
+      path: apps/laundry
+      app_config:
+        base_url: $HOME_ASSISTANT_BASE_URL
+        token: $HOME_ASSISTANT_TOKEN

@@ -1,6 +1,8 @@
 apps:
 - name: energy-usage
   schedule: '*/2 * * * *'
+- name: laundry
+  schedule: '*/2 * * * *'
 
 # - name: <app>
 #   schedule: '*/15 * * * *' # Every 15 minutes
