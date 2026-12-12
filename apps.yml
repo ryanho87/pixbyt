@@ -1,7 +1,7 @@
 apps:
 - name: energy-usage
   schedule: '*/2 * * * *'
-- name: laundry
+- name: plex
   schedule: '*/2 * * * *'
 
 # - name: <app>

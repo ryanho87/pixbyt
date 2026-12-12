@@ -1,0 +1,17 @@
+jobs:
+- name: plex
+  tasks:
+  - tap-pixlet--plex target-tidbyt
+- name: plex--webp
+  tasks:
+  - tap-pixlet--plex target-webp
+
+plugins:
+  extractors:
+  - name: tap-pixlet--plex
+    inherit_from: tap-pixlet
+    pip_url: ./plugins/singer/tap-pixlet -r apps/plex/requirements.txt
+    config:
+      path: apps/plex
+      app_config:
+        token: $PLEX_TOKEN
